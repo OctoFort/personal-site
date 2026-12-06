@@ -156,11 +156,12 @@
       ],
       "achievementsTitle": "Achievements",
       "achievements": [
-        "TODO: achievement"
+        "No awards or certificates yet.",
+        "Milestones I’m proud of: a finished, playable Unreal Engine 5 game for my course final, and a tested, documented web app for Software Engineering."
       ],
       "activitiesTitle": "Extracurricular activities",
       "activities": [
-        "TODO: activity"
+        "I’m not in clubs or student organisations right now. Outside class I mostly play games and read about how the servers behind large projects are built."
       ],
       "plansTitle": "Plans",
       "plans": "I want to become a DevOps engineer. What interests me most is how the server side of large projects is built: infrastructure, deployment and keeping services running under load.",
