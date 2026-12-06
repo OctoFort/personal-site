@@ -39,9 +39,10 @@ URLs: English at `/`, Russian at `/ru/`, Kazakh at `/kk/`. Every page links to i
 
 ## Adding Dota 2 clips
 
-1. Cut and compress each clip to 30 seconds or less (keeps files small for free hosting):
+1. Convert each clip to H.264 (HEVC does not play in most browsers) and keep it under 10 MB for InfinityFree:
    ```bash
-   ffmpeg -i input.mp4 -t 30 -vf "scale=-2:720" -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 96k -movflags +faststart rampage-01.mp4
+   ffmpeg -i input.mp4 -vf "scale=-2:720,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart rampage-01.mp4
+   # still over 10 MB? use a two-pass target bitrate instead of -crf (see docs/ for the exact commands used)
    ffmpeg -i rampage-01.mp4 -ss 1 -frames:v 1 -vf "scale=-2:720" rampage-01.jpg   # poster image
    ```
 2. Put the `.mp4` and `.jpg` into `src/assets/clips/`.

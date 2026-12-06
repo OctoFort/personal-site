@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "file": "ursa-rampage.mp4",
+    "poster": "ursa-rampage.jpg",
+    "title": { "en": "Ursa: rampage", "ru": "Ursa: рампага", "kk": "Ursa: рампага" }
+  },
+  {
+    "file": "faceless-void-rampage.mp4",
+    "poster": "faceless-void-rampage.jpg",
+    "title": { "en": "Faceless Void: rampage", "ru": "Faceless Void: рампага", "kk": "Faceless Void: рампага" }
+  },
+  {
+    "file": "earthshaker-rampage.mp4",
+    "poster": "earthshaker-rampage.jpg",
+    "title": { "en": "Earthshaker: rampage", "ru": "Earthshaker: рампага", "kk": "Earthshaker: рампага" }
+  },
+  {
+    "file": "wraith-king-funny-moment.mp4",
+    "poster": "wraith-king-funny-moment.jpg",
+    "title": { "en": "Wraith King: a funny moment", "ru": "Wraith King: смешной момент", "kk": "Wraith King: күлкілі сәт" }
+  }
+]
