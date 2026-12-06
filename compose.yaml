@@ -1,0 +1,36 @@
+# Run:   cp .env.example .env   (fill it in)   then   docker compose up -d --build
+# With automatic HTTPS for your domain:   docker compose --profile https up -d --build
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+    env_file: .env
+    environment:
+      REVEAL_DATA_DIR: /var/lib/site-data
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - site-data:/var/lib/site-data
+    restart: unless-stopped
+
+  caddy:
+    profiles: ["https"]
+    image: caddy:2.8-alpine
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN:-}   # required for the https profile
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    restart: unless-stopped
+
+volumes:
+  site-data:
+  caddy-data:
+  caddy-config:
