@@ -9,7 +9,7 @@
     "build": "node build/build.mjs",
     "build:release": "node build/build.mjs --release",
     "test": "node --test tests/site.test.mjs",
-    "serve": "node build/build.mjs && php -S 127.0.0.1:8080 -t dist"
+    "serve": "node scripts/serve.mjs"
   },
   "license": "MIT"
 }

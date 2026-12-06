@@ -15,7 +15,7 @@ Requires Node 20+ and PHP 8.1+.
 npm run build        # content/*.json + src/ -> dist/
 npm test             # 9 checks: pages, languages, links, UTF-8, secrets, API
 cp .env.example .env # then edit REVEAL_NAME, REVEAL_STUDENT_ID, REVEAL_SALT
-set -a; . ./.env; set +a; npm run serve   # http://127.0.0.1:8080
+npm run serve        # reads .env, http://127.0.0.1:8080
 ```
 
 `npm run build:release` refuses to build while any `TODO` text is left in `content/`.
