@@ -7,7 +7,7 @@
  * config.php (not committed) or in the REVEAL_KEY_SHA256 environment variable.
  *
  * Responses (JSON):
- *   200 {"ok":true,"name":"…","studentId":"…"}
+ *   200 {"ok":true,"name":"…","studentId":"…","email":"…"}
  *   400 {"ok":false,"error":"invalid"}       missing or malformed key
  *   401 {"ok":false,"error":"wrong"}         key does not match
  *   405 {"ok":false,"error":"method"}        not a POST
@@ -40,6 +40,7 @@ function config(): array
         'key_sha256' => strtolower(trim($cfg['key_sha256'] ?? $env('REVEAL_KEY_SHA256'))),
         'name'       => trim($cfg['name'] ?? $env('REVEAL_NAME')),
         'student_id' => trim($cfg['student_id'] ?? $env('REVEAL_STUDENT_ID')),
+        'email'      => trim($cfg['email'] ?? $env('REVEAL_EMAIL')),
         'salt'       => (string) ($cfg['salt'] ?? $env('REVEAL_SALT')),
         'data_dir'   => (string) ($cfg['data_dir'] ?? ($env('REVEAL_DATA_DIR') ?: __DIR__ . '/.data')),
     ];
@@ -112,7 +113,7 @@ if (hash_equals($cfg['key_sha256'], hash('sha256', $key))) {
     if ($file !== null && is_file($file)) {
         @unlink($file);
     }
-    respond(200, ['ok' => true, 'name' => $cfg['name'], 'studentId' => $cfg['student_id']]);
+    respond(200, ['ok' => true, 'name' => $cfg['name'], 'studentId' => $cfg['student_id'], 'email' => $cfg['email']]);
 }
 
 // Wrong key: remember the failure and slow the client down a little.

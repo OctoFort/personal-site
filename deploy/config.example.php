@@ -7,6 +7,7 @@ return [
     'key_sha256' => '3ebed07f16ff87d21fdafaa13bd32fdbbf17886bbc9693481075f69d09bd2e12',
     'name'       => 'First Last',
     'student_id' => 'XXBXXXXXX',
+    'email'      => 'you@kbtu.kz',
     // Any long random string; used to hash visitor IPs for the rate limit.
     'salt'       => 'change-me-to-a-long-random-string',
 ];

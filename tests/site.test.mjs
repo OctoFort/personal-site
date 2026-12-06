@@ -54,7 +54,7 @@ test("Kazakh pages contain Kazakh-specific letters (UTF-8 intact)", () => {
 });
 
 test("full name and student ID never appear in the built site or in content", () => {
-  const secrets = [process.env.REVEAL_NAME, process.env.REVEAL_STUDENT_ID].filter(Boolean);
+  const secrets = [process.env.REVEAL_NAME, process.env.REVEAL_STUDENT_ID, process.env.REVEAL_EMAIL].filter(Boolean);
   const files = [];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name))));
   walk(dist);
@@ -81,6 +81,7 @@ before(async () => {
       REVEAL_KEY_SHA256: "973dfe463ec85785f5f95af5ba3906eedb2d931c24e69824a89ea65dba4e813b", // sha256("test@example.com")
       REVEAL_NAME: "Test Person",
       REVEAL_STUDENT_ID: "00B000000",
+      REVEAL_EMAIL: "test@uni.kz",
       REVEAL_SALT: "test",
       REVEAL_DATA_DIR: dataDir,
     },
@@ -103,7 +104,7 @@ test("API: malformed key is 400", { skip: !hasPhp }, async () => {
 test("API: correct key (any case, spaces) returns name and ID", { skip: !hasPhp }, async () => {
   const r = await post({ key: "  Test@Example.com " });
   assert.equal(r.status, 200);
-  assert.deepEqual(await r.json(), { ok: true, name: "Test Person", studentId: "00B000000" });
+  assert.deepEqual(await r.json(), { ok: true, name: "Test Person", studentId: "00B000000", email: "test@uni.kz" });
 });
 test("API: wrong key is 401, then 429 after 5 failures", { skip: !hasPhp }, async () => {
   for (let i = 0; i < 5; i++) assert.equal((await post({ key: "wrong@example.com" })).status, 401);

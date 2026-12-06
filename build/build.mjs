@@ -23,6 +23,9 @@ const PAGES = [
 ];
 const MASK = { first: "O", firstRest: 5, last: "D", lastRest: 5 }; // "O***** D*****"
 
+const clipsFile = path.join(root, "content", "clips.json");
+const sharedClips = fs.existsSync(clipsFile) ? JSON.parse(fs.readFileSync(clipsFile, "utf8")) : [];
+const up = (lang) => (lang === DEFAULT ? "" : "../");
 const content = Object.fromEntries(
   LANGS.map((l) => [l, JSON.parse(fs.readFileSync(path.join(root, "content", `${l}.json`), "utf8"))])
 );
@@ -162,11 +165,28 @@ const bodies = {
   },
 
   beyond(c, lang) {
-    const p = c.pages.beyond;
+    const p = { ...c.pages.beyond, clips: sharedClips };
     const ul = (arr, k) => `<ul class="plain">${arr.map((s, i) => `<li>${t(s, `${lang}.beyond.${k}[${i}]`)}</li>`).join("")}</ul>`;
     return `
 <h1>${esc(p.title)}</h1>
-<section aria-labelledby="hobbies"><h2 id="hobbies">${esc(p.hobbiesTitle)}</h2>${ul(p.hobbies, "hobbies")}</section>
+<section aria-labelledby="hobbies"><h2 id="hobbies">${esc(p.hobbiesTitle)}</h2>${ul(p.hobbies, "hobbies")}
+  <h3 class="sub">${esc(p.gamesTitle)}</h3>
+  <ul class="games">${p.games.map((g) => `<li lang="en">${esc(g)}</li>`).join("")}</ul>
+</section>
+<section aria-labelledby="clips"><h2 id="clips">${esc(p.clipsTitle)}</h2>
+  <p>${t(p.clipsIntro, `${lang}.beyond.clipsIntro`)}</p>
+  ${
+    p.clips.length
+      ? `<div class="clips">${p.clips
+          .map(
+            (c) => `<figure class="clip"><video controls preload="metadata" playsinline width="1280" height="720" src="${up(lang)}assets/clips/${esc(
+              c.file
+            )}"${c.poster ? ` poster="${up(lang)}assets/clips/${esc(c.poster)}"` : ""}></video><figcaption>${esc(c.title[lang] || c.title.en)}</figcaption></figure>`
+          )
+          .join("")}</div>`
+      : `<p class="empty">${esc(p.clipsEmpty)}</p>`
+  }
+</section>
 <section aria-labelledby="achievements"><h2 id="achievements">${esc(p.achievementsTitle)}</h2>${ul(p.achievements, "achievements")}</section>
 <section aria-labelledby="activities"><h2 id="activities">${esc(p.activitiesTitle)}</h2>${ul(p.activities, "activities")}</section>
 <section aria-labelledby="plans"><h2 id="plans">${esc(p.plansTitle)}</h2><p>${t(p.plans, `${lang}.beyond.plans`)}</p></section>`;
@@ -182,6 +202,7 @@ const bodies = {
   <h2 id="reach" class="visually-hidden">${esc(p.title)}</h2>
   <p>${t(p.intro, `${lang}.contact.intro`)}</p>
   <ul class="links links-big">${links}</ul>
+  <p class="private-email" data-email hidden><span>${esc(c.ui.emailLabel)}:</span> <a data-email-link href="#"></a></p>
 </section>
 <section aria-labelledby="privacy">
   <h2 id="privacy">${esc(p.privacyTitle)}</h2>

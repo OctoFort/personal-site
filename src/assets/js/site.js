@@ -69,6 +69,11 @@
       if (v) v.textContent = identity.studentId;
       el.hidden = !identity.studentId;
     });
+    document.querySelectorAll("[data-email]").forEach(function (el) {
+      var a = el.querySelector("[data-email-link]");
+      if (a && identity.email) { a.textContent = identity.email; a.href = "mailto:" + identity.email; }
+      el.hidden = !identity.email;
+    });
     document.querySelectorAll("[data-unlock-open]").forEach(function (b) { b.hidden = true; });
     document.querySelectorAll("[data-unlock-hide]").forEach(function (b) { b.hidden = false; });
   }
@@ -78,7 +83,7 @@
       el.classList.remove("is-revealed");
       el.innerHTML = html;
     });
-    document.querySelectorAll("[data-student-id]").forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll("[data-student-id], [data-email]").forEach(function (el) { el.hidden = true; });
     document.querySelectorAll("[data-unlock-open]").forEach(function (b) { b.hidden = false; });
     document.querySelectorAll("[data-unlock-hide]").forEach(function (b) { b.hidden = true; });
     storeIdentity(null);
@@ -152,7 +157,7 @@
       })
       .then(function (r) {
         if (r.data && r.data.ok && r.data.name) {
-          var identity = { name: String(r.data.name), studentId: String(r.data.studentId || "") };
+          var identity = { name: String(r.data.name), studentId: String(r.data.studentId || ""), email: String(r.data.email || "") };
           storeIdentity(identity);
           dialog.close();
           showIdentity(identity, true);

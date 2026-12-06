@@ -37,6 +37,25 @@ tests/site.test.mjs                 node:test suite
 
 URLs: English at `/`, Russian at `/ru/`, Kazakh at `/kk/`. Every page links to its two translations.
 
+## Adding Dota 2 clips
+
+1. Cut and compress each clip to 30 seconds or less (keeps files small for free hosting):
+   ```bash
+   ffmpeg -i input.mp4 -t 30 -vf "scale=-2:720" -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 96k -movflags +faststart rampage-01.mp4
+   ffmpeg -i rampage-01.mp4 -ss 1 -frames:v 1 -vf "scale=-2:720" rampage-01.jpg   # poster image
+   ```
+2. Put the `.mp4` and `.jpg` into `src/assets/clips/`.
+3. List them in `content/clips.json` (shared by all three languages):
+   ```json
+   [
+     { "file": "rampage-01.mp4", "poster": "rampage-01.jpg",
+       "title": { "en": "Rampage as Juggernaut", "ru": "Рампага на Джаггернауте", "kk": "Джаггернаутпен рампага" } }
+   ]
+   ```
+4. `npm run build` and upload again.
+
+Dota 2 footage belongs to Valve; short non-commercial clips of your own matches are fine under Valve's video policy. InfinityFree limits single files to 10 MB.
+
 ## Deploy to InfinityFree (required for the course)
 
 1. `npm run build:release` (all TODOs filled in).

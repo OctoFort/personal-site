@@ -18,7 +18,7 @@
     "nameHidden": "O. D., full name hidden",
     "unlockOpen": "Show my name",
     "unlockTitle": "Show my full name",
-    "unlockIntro": "My full name and student ID are kept off the public page. Enter the key and the server will send them to you.",
+    "unlockIntro": "My full name, student ID and university email are kept off the public page. Enter the key and the server will send them to you.",
     "unlockLabel": "Key",
     "unlockHint": "Hint: my teacher’s email address",
     "unlockSubmit": "Show name",
@@ -37,7 +37,8 @@
     "footerPrivacy": "Privacy",
     "footerSource": "Source code",
     "footerNote": "Built with an AI coding assistant. Every line reviewed by me.",
-    "newTab": "opens in a new tab"
+    "newTab": "opens in a new tab",
+    "emailLabel": "University email"
   },
   "pages": {
     "home": {
@@ -61,19 +62,22 @@
       "pathTitle": "Path",
       "path": [
         {
-          "when": "TODO: years",
+          "when": "Now",
           "what": "Kazakh-British Technical University (KBTU), Almaty",
-          "detail": "TODO: major / programme"
+          "detail": "Bachelor’s programme “Computer Engineering and Software” (4 years)"
         },
         {
-          "when": "TODO: years",
-          "what": "TODO: high school name and city",
+          "when": "Before",
+          "what": "School No. 59, Astana",
           "detail": ""
         }
       ],
       "subjectsTitle": "Completed subjects",
       "subjects": [
-        { "name": "TODO: subject", "note": "TODO: one line about it" }
+        {
+          "name": "Unreal Engine 1",
+          "note": "Game development in Unreal Engine 5. My final project, a small game, is on the Projects page."
+        }
       ],
       "portfolioTitle": "Learning portfolio: Software Engineering, fall 2026",
       "portfolioIntro": "Work from the course I’m taking now. Each piece is graded on the engineering evidence, not only on the result.",
@@ -103,8 +107,27 @@
           "did": "Generated the first version with Bolt.new. Then added 32 unit tests, found and fixed a bug where out-of-range times were silently rewritten, and recorded every AI suggestion I accepted or rejected.",
           "stack": "React, TypeScript, Vite, Tailwind CSS, Node test runner",
           "links": [
-            { "label": "Live demo", "href": "https://octofort-smart-campu-qcl5.bolt.host" },
-            { "label": "Source code", "href": "https://github.com/OctoFort/smart-campus-room-checker" }
+            {
+              "label": "Live demo",
+              "href": "https://octofort-smart-campu-qcl5.bolt.host"
+            },
+            {
+              "label": "Source code",
+              "href": "https://github.com/OctoFort/smart-campus-room-checker"
+            }
+          ]
+        },
+        {
+          "year": "TODO: year",
+          "name": "Unreal Engine 5 game",
+          "summary": "A small game I made in Unreal Engine 5 as the final project of the Unreal Engine 1 course.",
+          "did": "TODO: one or two sentences: what the game is about and what you built yourself",
+          "stack": "Unreal Engine 5, Blueprints",
+          "links": [
+            {
+              "label": "Source code",
+              "href": "https://github.com/OctoFort/University_UE5_Final"
+            }
           ]
         },
         {
@@ -114,7 +137,10 @@
           "did": "Wrote the requirements and design first, generated the code with an AI assistant, then reviewed, tested and trimmed it.",
           "stack": "HTML, CSS, JavaScript, PHP, Docker",
           "links": [
-            { "label": "Source code", "href": "TODO: repository URL" }
+            {
+              "label": "Source code",
+              "href": "TODO: repository URL"
+            }
           ]
         }
       ],
@@ -125,26 +151,54 @@
       "title": "Beyond class",
       "description": "Hobbies, achievements, extracurricular activities and future plans.",
       "hobbiesTitle": "Interests and hobbies",
-      "hobbies": ["TODO: interest"],
+      "hobbies": [
+        "Video games, mostly Japanese ones."
+      ],
       "achievementsTitle": "Achievements",
-      "achievements": ["TODO: achievement"],
+      "achievements": [
+        "TODO: achievement"
+      ],
       "activitiesTitle": "Extracurricular activities",
-      "activities": ["TODO: activity"],
+      "activities": [
+        "TODO: activity"
+      ],
       "plansTitle": "Plans",
-      "plans": "TODO: study and career plans"
+      "plans": "I want to become a DevOps engineer. What interests me most is how the server side of large projects is built: infrastructure, deployment and keeping services running under load.",
+      "gamesTitle": "Favourite games",
+      "games": [
+        "The Legend of Zelda: Breath of the Wild",
+        "Silent Hill 2",
+        "Persona 5",
+        "Xenoblade Chronicles",
+        "Dota 2",
+        "Sonic Adventure 2",
+        "Undertale",
+        "Elden Ring",
+        "Saya no Uta"
+      ],
+      "clipsTitle": "Dota 2 clips",
+      "clipsIntro": "Short moments from my matches, up to 30 seconds each.",
+      "clipsEmpty": "No clips yet.",
+      "clips": []
     },
     "contact": {
       "title": "Contact",
       "description": "How to contact me and how this site handles privacy.",
-      "intro": "The easiest way to reach me:",
+      "intro": "My code lives on GitHub and GitLab. My university email is shown together with my name, after the key check at the top of the page.",
       "links": [
-        { "label": "GitHub", "href": "https://github.com/OctoFort" },
-        { "label": "TODO: contact", "href": "TODO" }
+        {
+          "label": "GitHub",
+          "href": "https://github.com/OctoFort"
+        },
+        {
+          "label": "GitLab",
+          "href": "https://gitlab.com/OctoFort"
+        }
       ],
       "privacyTitle": "Privacy",
       "privacy": [
         "Public on this site: my initials, my university, what I study and what I’ve built.",
-        "Hidden: my full name and student ID. The server sends them only after a correct key.",
+        "Hidden: my full name, student ID and university email. The server sends them only after a correct key.",
         "Not published at all: phone number, home address, grades and documents.",
         "No analytics, no trackers, no cookies set by this site. Fonts are served from this site, not from Google.",
         "When you use the name check, the email you type goes to this server, is compared and then discarded. To stop guessing, the server keeps a one-way hash of your IP address and the number of failed tries for 15 minutes.",
