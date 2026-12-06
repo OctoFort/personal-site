@@ -157,6 +157,18 @@ const bodies = {
       <dt>${esc(p.stackLabel)}</dt><dd>${t(it.stack, `${w}.stack`)}</dd>
     </dl>
     <ul class="links">${links}</ul>
+    ${
+      it.gallery
+        ? `<ul class="gallery">${it.gallery
+            .map(
+              (g) =>
+                `<li><a href="${up(lang)}assets/img/${esc(g.file)}"><img src="${up(lang)}assets/img/${esc(g.file)}" alt="${esc(
+                  g.alt
+                )}" width="1280" height="799" loading="lazy" decoding="async"></a></li>`
+            )
+            .join("")}</ul>`
+        : ""
+    }
   </div>
 </article>`;
       })

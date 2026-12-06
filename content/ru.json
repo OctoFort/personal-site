@@ -118,15 +118,33 @@
           ]
         },
         {
-          "year": "TODO: год",
+          "year": "",
           "name": "Игра на Unreal Engine 5",
           "summary": "Небольшая игра, которую я сделал на Unreal Engine 5 как финальный проект курса Unreal Engine 1.",
-          "did": "TODO: одно-два предложения: о чём игра и что вы сделали сами",
+          "did": "3D-платформер без названия на Blueprints: игрок прыгает по летающим островам, собирает монеты, уворачивается от шипованных стен, летающих мин и взрывов, у него есть полоска здоровья и три жизни, а ещё сражается с боссом. Персонаж — стандартный манекен UE5 от Epic.",
           "stack": "Unreal Engine 5, Blueprints",
           "links": [
             {
               "label": "Исходный код",
               "href": "https://github.com/OctoFort/University_UE5_Final"
+            }
+          ],
+          "gallery": [
+            {
+              "file": "ue5/ue5-start.jpg",
+              "alt": "Старт: летающие острова, счётчик монет и жизней"
+            },
+            {
+              "file": "ue5/ue5-corridor.jpg",
+              "alt": "Коридор с шипованными стенами и летающими минами"
+            },
+            {
+              "file": "ue5/ue5-explosion.jpg",
+              "alt": "Ловушка со взрывом на летающей платформе"
+            },
+            {
+              "file": "ue5/ue5-chest.jpg",
+              "alt": "Открытие сундука с сокровищами"
             }
           ]
         },
@@ -139,7 +157,7 @@
           "links": [
             {
               "label": "Исходный код",
-              "href": "TODO: repository URL"
+              "href": "https://github.com/OctoFort/personal-site"
             }
           ]
         }

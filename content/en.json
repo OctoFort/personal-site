@@ -118,15 +118,33 @@
           ]
         },
         {
-          "year": "TODO: year",
+          "year": "",
           "name": "Unreal Engine 5 game",
           "summary": "A small game I made in Unreal Engine 5 as the final project of the Unreal Engine 1 course.",
-          "did": "TODO: one or two sentences: what the game is about and what you built yourself",
+          "did": "An untitled 3D platformer built with Blueprints: the player jumps between floating islands, collects coins, dodges spiked walls, floating mines and explosions, has a health bar and three lives, and fights a boss. The character is Epic’s standard UE5 mannequin.",
           "stack": "Unreal Engine 5, Blueprints",
           "links": [
             {
               "label": "Source code",
               "href": "https://github.com/OctoFort/University_UE5_Final"
+            }
+          ],
+          "gallery": [
+            {
+              "file": "ue5/ue5-start.jpg",
+              "alt": "Start: floating islands, coin and lives counter"
+            },
+            {
+              "file": "ue5/ue5-corridor.jpg",
+              "alt": "A corridor guarded by spiked walls and floating mines"
+            },
+            {
+              "file": "ue5/ue5-explosion.jpg",
+              "alt": "An explosion trap on a floating platform"
+            },
+            {
+              "file": "ue5/ue5-chest.jpg",
+              "alt": "Opening a treasure chest"
             }
           ]
         },
@@ -139,7 +157,7 @@
           "links": [
             {
               "label": "Source code",
-              "href": "TODO: repository URL"
+              "href": "https://github.com/OctoFort/personal-site"
             }
           ]
         }

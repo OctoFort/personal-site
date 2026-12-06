@@ -118,15 +118,33 @@
           ]
         },
         {
-          "year": "TODO: жыл",
+          "year": "",
           "name": "Unreal Engine 5 ойыны",
           "summary": "Unreal Engine 1 курсының қорытынды жобасы ретінде Unreal Engine 5-те жасаған шағын ойыным.",
-          "did": "TODO: бір-екі сөйлем: ойын не туралы және өзіңіз не жасадыңыз",
+          "did": "Blueprints-пен жасалған атаусыз 3D платформер: ойыншы ұшып жүрген аралдар арасында секіреді, тиын жинайды, тікенекті қабырғалардан, ұшатын миналар мен жарылыстардан қашады, оның денсаулық жолағы мен үш өмірі бар және босспен шайқасады. Кейіпкер — Epic-тің стандартты UE5 манекені.",
           "stack": "Unreal Engine 5, Blueprints",
           "links": [
             {
               "label": "Бастапқы код",
               "href": "https://github.com/OctoFort/University_UE5_Final"
+            }
+          ],
+          "gallery": [
+            {
+              "file": "ue5/ue5-start.jpg",
+              "alt": "Бастау: ұшатын аралдар, тиын мен өмір санағышы"
+            },
+            {
+              "file": "ue5/ue5-corridor.jpg",
+              "alt": "Тікенекті қабырғалар мен ұшатын миналар күзететін дәліз"
+            },
+            {
+              "file": "ue5/ue5-explosion.jpg",
+              "alt": "Ұшатын платформадағы жарылыс тұзағы"
+            },
+            {
+              "file": "ue5/ue5-chest.jpg",
+              "alt": "Қазына сандығын ашу"
             }
           ]
         },
@@ -139,7 +157,7 @@
           "links": [
             {
               "label": "Бастапқы код",
-              "href": "TODO: repository URL"
+              "href": "https://github.com/OctoFort/personal-site"
             }
           ]
         }
