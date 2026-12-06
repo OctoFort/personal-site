@@ -1,0 +1,15 @@
+{
+  "name": "personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three-language personal website (EN/RU/KK) with a server-side name check. No runtime dependencies.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:release": "node build/build.mjs --release",
+    "test": "node --test tests/site.test.mjs",
+    "serve": "node build/build.mjs && php -S 127.0.0.1:8080 -t dist"
+  },
+  "license": "MIT"
+}
