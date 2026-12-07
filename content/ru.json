@@ -131,19 +131,19 @@
           ],
           "gallery": [
             {
-              "file": "ue5/ue5-start.jpg",
+              "file": "ue5/ue5-start.webp",
               "alt": "Старт: летающие острова, счётчик монет и жизней"
             },
             {
-              "file": "ue5/ue5-corridor.jpg",
+              "file": "ue5/ue5-corridor.webp",
               "alt": "Коридор с шипованными стенами и летающими минами"
             },
             {
-              "file": "ue5/ue5-explosion.jpg",
+              "file": "ue5/ue5-explosion.webp",
               "alt": "Ловушка со взрывом на летающей платформе"
             },
             {
-              "file": "ue5/ue5-chest.jpg",
+              "file": "ue5/ue5-chest.webp",
               "alt": "Открытие сундука с сокровищами"
             }
           ]

@@ -131,19 +131,19 @@
           ],
           "gallery": [
             {
-              "file": "ue5/ue5-start.jpg",
+              "file": "ue5/ue5-start.webp",
               "alt": "Start: floating islands, coin and lives counter"
             },
             {
-              "file": "ue5/ue5-corridor.jpg",
+              "file": "ue5/ue5-corridor.webp",
               "alt": "A corridor guarded by spiked walls and floating mines"
             },
             {
-              "file": "ue5/ue5-explosion.jpg",
+              "file": "ue5/ue5-explosion.webp",
               "alt": "An explosion trap on a floating platform"
             },
             {
-              "file": "ue5/ue5-chest.jpg",
+              "file": "ue5/ue5-chest.webp",
               "alt": "Opening a treasure chest"
             }
           ]
