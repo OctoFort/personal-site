@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "build:release": "node build/build.mjs --release",
+    "build:infinityfree": "node build/build.mjs --release --inline-media",
     "test": "node --test tests/site.test.mjs",
     "serve": "node scripts/serve.mjs"
   },

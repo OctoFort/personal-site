@@ -9,6 +9,12 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "dist");
 const release = process.argv.includes("--release");
+// --inline-media: embed images and Latin fonts as data: URIs. InfinityFree's FTP refuses
+// some binary files (451), while HTML/CSS upload fine; this build needs no such files.
+const inlineMedia = process.argv.includes("--inline-media");
+const MIME = { webp: "image/webp", jpg: "image/jpeg", png: "image/png", woff2: "font/woff2", woff: "font/woff" };
+const dataUri = (file) =>
+  `data:${MIME[path.extname(file).slice(1)]};base64,${fs.readFileSync(file).toString("base64")}`;
 const siteUrl = (process.env.SITE_URL || "").replace(/\/+$/, "");
 
 // Language order in the switcher; English is the default and lives at the site root.
@@ -26,6 +32,8 @@ const MASK = { first: "O", firstRest: 5, last: "D", lastRest: 5 }; // "O***** D*
 const clipsFile = path.join(root, "content", "clips.json");
 const sharedClips = fs.existsSync(clipsFile) ? JSON.parse(fs.readFileSync(clipsFile, "utf8")) : [];
 const up = (lang) => (lang === DEFAULT ? "" : "../");
+// URL of a file under src/assets/ as seen from a page in `lang`, or its data: URI.
+const media = (lang, rel) => (inlineMedia ? dataUri(path.join(root, "src/assets", rel)) : `${up(lang)}assets/${rel}`);
 const content = Object.fromEntries(
   LANGS.map((l) => [l, JSON.parse(fs.readFileSync(path.join(root, "content", `${l}.json`), "utf8"))])
 );
@@ -162,9 +170,11 @@ const bodies = {
         ? `<ul class="gallery">${it.gallery
             .map(
               (g) =>
-                `<li><a href="${up(lang)}assets/img/${esc(g.file)}"><img src="${up(lang)}assets/img/${esc(g.file)}" alt="${esc(
-                  g.alt
-                )}" width="1280" height="799" loading="lazy" decoding="async"></a></li>`
+                inlineMedia
+                  ? `<li><img src="${media(lang, `img/${g.file}`)}" alt="${esc(g.alt)}" width="1280" height="799" decoding="async"></li>`
+                  : `<li><a href="${up(lang)}assets/img/${esc(g.file)}"><img src="${up(lang)}assets/img/${esc(g.file)}" alt="${esc(
+                      g.alt
+                    )}" width="1280" height="799" loading="lazy" decoding="async"></a></li>`
             )
             .join("")}</ul>`
         : ""
@@ -193,7 +203,7 @@ const bodies = {
           .map(
             (c) => `<figure class="clip"><video controls preload="metadata" playsinline width="1280" height="720" src="${up(lang)}assets/clips/${esc(
               c.file
-            )}"${c.poster ? ` poster="${up(lang)}assets/clips/${esc(c.poster)}"` : ""}></video><figcaption>${esc(c.title[lang] || c.title.en)}</figcaption></figure>`
+            )}"${c.poster ? ` poster="${media(lang, `clips/${c.poster}`)}"` : ""}></video><figcaption>${esc(c.title[lang] || c.title.en)}</figcaption></figure>`
           )
           .join("")}</div>`
       : `<p class="empty">${esc(p.clipsEmpty)}</p>`
@@ -260,8 +270,7 @@ function layout(lang, page, body, { notFound = false } = {}) {
 <meta name="robots" content="index, follow">
 ${alternates}
 <link rel="icon" href="${a}img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${a}fonts/commissioner-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${a}css/site.css">
+${inlineMedia ? "" : `<link rel="preload" href="${a}fonts/commissioner-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n`}<link rel="stylesheet" href="${a}css/site.css">
 <script src="${a}js/site.js" defer></script>
 </head>
 <body data-lang="${lang}">
@@ -319,6 +328,20 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(path.join(root, "src"), out, { recursive: true });
 
+if (inlineMedia) {
+  // Latin fonts straight into the stylesheet; drop the files that can't be uploaded.
+  const cssFile = path.join(out, "assets/css/site.css");
+  let css = fs.readFileSync(cssFile, "utf8");
+  css = css.replace(
+    /url\(\.\.\/fonts\/((?:commissioner|jetbrains-mono)-latin-\d+-normal)\.woff2\) format\("woff2"\)(?:, url\(\.\.\/fonts\/\1\.woff\) format\("woff"\))?/g,
+    (_, name) => `url(${dataUri(path.join(root, "src/assets/fonts", `${name}.woff2`))}) format("woff2")`
+  );
+  fs.writeFileSync(cssFile, css);
+  for (const f of fs.readdirSync(path.join(out, "assets/fonts"))) if (/-latin-.*\.woff2?$/.test(f)) fs.rmSync(path.join(out, "assets/fonts", f));
+  for (const d of ["assets/img/ue5"]) fs.rmSync(path.join(out, d), { recursive: true, force: true });
+  for (const f of fs.readdirSync(path.join(out, "assets/clips"))) if (f.endsWith(".webp")) fs.rmSync(path.join(out, "assets/clips", f));
+}
+
 for (const lang of LANGS) {
   const dir = path.join(out, dirOf(lang));
   fs.mkdirSync(dir, { recursive: true });
@@ -345,7 +368,7 @@ if (siteUrl) {
 }
 
 const unique = [...new Set(todos)];
-console.log(`Built ${LANGS.length * PAGES.length + 1} pages into dist/ (${LANGS.join(", ")})`);
+console.log(`Built ${LANGS.length * PAGES.length + 1} pages into dist/ (${LANGS.join(", ")})${inlineMedia ? ", media inlined" : ""}`);
 if (unique.length) {
   console.log(`\n${unique.length} unfinished content item(s) marked TODO:`);
   for (const w of unique) console.log(`  - ${w}`);

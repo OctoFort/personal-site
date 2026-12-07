@@ -59,7 +59,7 @@ Dota 2 footage belongs to Valve; short non-commercial clips of your own matches 
 
 ## Deploy to InfinityFree (required for the course)
 
-1. `npm run build:release` (all TODOs filled in).
+1. `SITE_URL=https://your-subdomain npm run build:infinityfree` (release build with images and Latin fonts embedded: InfinityFree's FTP refuses some .jpg/.webp/.woff files with error 451).
 2. In the InfinityFree control panel create the account and a free subdomain, then turn on HTTPS (free SSL) for it.
 3. Upload **the contents of `dist/`** into `htdocs/` with the File Manager or FTP. Hidden files `.htaccess` must be uploaded too.
 4. Copy `deploy/config.example.php` to `htdocs/api/config.php` and fill in the name, student ID and a random salt. Do not commit this file.

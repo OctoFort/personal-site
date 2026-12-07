@@ -40,7 +40,7 @@ test("all internal links and assets resolve to files", () => {
     for (const p of PAGES) {
       const html = read(dir + p);
       for (const [, href] of html.matchAll(/(?:href|src)="([^"#]+)/g)) {
-        if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+        if (/^(https?:|mailto:|tel:|data:)/.test(href)) continue;
         let target = path.normalize(path.join(dist, dir, href));
         if (href.endsWith("/")) target = path.join(target, "index.html");
         assert.ok(fs.existsSync(target), `${dir}${p}: broken link ${href}`);
