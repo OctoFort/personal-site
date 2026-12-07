@@ -1,0 +1,16 @@
+%% Sitemap: the same five pages exist under /, /ru/ and /kk/
+flowchart TD
+    root["/ (English, default)"] --> home["index.html<br/>Home"]
+    root --> edu["education.html<br/>Education"]
+    root --> proj["projects.html<br/>Projects"]
+    root --> beyond["beyond.html<br/>Beyond class"]
+    root --> contact["contact.html<br/>Contact + privacy"]
+    root --> nf["404.html<br/>(all 3 languages)"]
+    ru["/ru/ (Русский)"] -.same 5 pages.-> home
+    kk["/kk/ (Қазақша)"] -.same 5 pages.-> home
+    api["/api/reveal.php<br/>POST only, JSON"]
+    home -. "Show my name" .-> api
+    edu -. "Show my name" .-> api
+    proj -. "Show my name" .-> api
+    beyond -. "Show my name" .-> api
+    contact -. "Show my name" .-> api

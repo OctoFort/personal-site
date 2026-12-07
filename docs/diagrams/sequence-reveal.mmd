@@ -1,0 +1,30 @@
+%% Sequence: a visitor reveals the hidden name
+sequenceDiagram
+    actor V as Visitor
+    participant P as Page (site.js)
+    participant A as reveal.php
+    participant C as config.php / env
+    participant R as Rate-limit store (.data)
+    V->>P: Clicks "Show my name"
+    P->>V: Opens dialog (hint: my teacher's email)
+    V->>P: Types key, presses "Show name"
+    alt empty or not an email
+        P-->>V: Inline error (no request sent)
+    else looks like an email
+        P->>A: POST {"key": "..."} (10 s timeout)
+        A->>C: Read key SHA-256, name, ID, email, salt
+        A->>R: Failures in last 15 min for hash(salt + IP)
+        alt 5 or more failures
+            A-->>P: 429 rate_limited
+            P-->>V: "Too many tries. Wait 15 minutes"
+        else hash_equals(sha256(key), stored hash)
+            A->>R: Clear failures
+            A-->>P: 200 {name, studentId, email}
+            P->>P: sessionStorage (this tab only)
+            P-->>V: Scramble animation, name + ID shown
+        else wrong key
+            A->>R: Record failure
+            A-->>P: 401 wrong (after 0.4 s delay)
+            P-->>V: "That email doesn't match"
+        end
+    end

@@ -1,0 +1,17 @@
+%% Component diagram: build time and run time
+flowchart LR
+    subgraph build["Build time (Node 22, no dependencies)"]
+        content["content/en.json<br/>content/ru.json<br/>content/kk.json"] --> gen["build/build.mjs<br/>page templates + layout"]
+        clips["content/clips.json"] --> gen
+        srcAssets["src/: site.css, site.js,<br/>fonts, images, clips,<br/>.htaccess, api/"] --> gen
+        gen --> dist["dist/<br/>16 static HTML pages,<br/>sitemap.xml, robots.txt"]
+        tests["tests/site.test.mjs<br/>(node:test)"] -. checks .-> dist
+    end
+    subgraph run["Run time (Apache + PHP)"]
+        apache["Apache<br/>.htaccess: CSP, HTTPS redirect,<br/>deny config.php and .data"] --> static["Static pages + assets"]
+        apache --> api["api/reveal.php"]
+        api --> cfg["config.php (InfinityFree)<br/>or .env (Docker)<br/>not in git"]
+        api --> store[".data/*.json<br/>hashed IP + failure times"]
+        js["site.js in browser<br/>menu, dialog, fetch"] --> api
+    end
+    dist -- "FTP upload (InfinityFree)<br/>or docker build" --> apache

@@ -13,8 +13,8 @@ Requires Node 20+ and PHP 8.1+.
 
 ```bash
 npm run build        # content/*.json + src/ -> dist/
-npm test             # 9 checks: pages, languages, links, UTF-8, secrets, API
-cp .env.example .env # then edit REVEAL_NAME, REVEAL_STUDENT_ID, REVEAL_SALT
+npm test             # 11 checks: pages, languages, links, UTF-8, secrets, API, rate limit
+cp .env.example .env # then edit REVEAL_NAME, REVEAL_STUDENT_ID, REVEAL_EMAIL, REVEAL_SALT
 npm run serve        # reads .env, http://127.0.0.1:8080
 ```
 
@@ -89,3 +89,20 @@ The key is the teacher's email address. Only its SHA-256 hash is configured; the
 ## License
 
 Code: MIT (`LICENSE`). Fonts: SIL Open Font License 1.1 (`src/assets/fonts/OFL-*.txt`).
+
+## Engineering documentation (TSIS #01)
+
+| File | Contents |
+|---|---|
+| [docs/01-requirements.md](docs/01-requirements.md) | Audience, scope, risks, FR/NFR, user stories with acceptance criteria, backlog and iterations |
+| [docs/02-content-privacy.md](docs/02-content-privacy.md) | Content inventory, media sources and licences, data classification, privacy and ethics risks |
+| [docs/03-design.md](docs/03-design.md) | Sitemap, wireframes, architecture, language switching, storage, design decisions |
+| [docs/04-implementation.md](docs/04-implementation.md) | Vibe-coded implementation: workflow, structure, commits, clean-up |
+| [docs/05-multilingual.md](docs/05-multilingual.md) | Three-language experience and accessibility |
+| [docs/06-testing.md](docs/06-testing.md) | Test cases and results, traceability, user testing, defects, security review, threat model |
+| [docs/07-agentic-review.md](docs/07-agentic-review.md) | AI workflow and the agentic code review (accepted / corrected / rejected) |
+| [docs/08-launch.md](docs/08-launch.md) | Deployment record and hosting limitations |
+| [docs/09-reflection.md](docs/09-reflection.md) | Reflection |
+| [docs/diagrams/](docs/diagrams/) | Mermaid sources: sitemap, sequence (name check), components, deployment |
+
+Licences: code MIT (`LICENSE`); fonts SIL OFL 1.1 (`src/assets/fonts/OFL-*.txt`); screenshots and clips are the owner's own.

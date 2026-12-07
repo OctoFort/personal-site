@@ -1,0 +1,12 @@
+%% Deployment: the same dist/ runs in two places
+flowchart TB
+    dev["Owner's laptop<br/>npm test, npm run build:infinityfree"] -- "curl over FTPS<br/>ftpupload.net" --> ifree
+    dev -- "git push (SSH)" --> gh["GitHub<br/>OctoFort/personal-site"]
+    subgraph ifree["InfinityFree (free plan)"]
+        dom["octofort-endterm.infinityfreeapp.com<br/>free HTTPS certificate"] --> htdocs["htdocs/ = dist/<br/>Apache + PHP 8"]
+    end
+    subgraph docker["Optional: own server (Docker)"]
+        caddy["caddy:2.8 (profile https)<br/>automatic TLS"] --> web["php:8.3-apache<br/>same .htaccess"]
+        web --> vol[("volume site-data<br/>rate-limit files")]
+    end
+    gh -- "git clone + docker compose up" --> docker

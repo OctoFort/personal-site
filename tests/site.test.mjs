@@ -53,13 +53,15 @@ test("Kazakh pages contain Kazakh-specific letters (UTF-8 intact)", () => {
   assert.match(read("kk/index.html"), /[әғқңөұүһі]/);
 });
 
-test("full name and student ID never appear in the built site or in content", () => {
+test("full name and student ID never appear in the built site, content or docs", () => {
   const secrets = [process.env.REVEAL_NAME, process.env.REVEAL_STUDENT_ID, process.env.REVEAL_EMAIL].filter(Boolean);
   const files = [];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : files.push(path.join(d, e.name))));
   walk(dist);
   walk(path.join(root, "content"));
-  for (const f of files.filter((f) => /\.(html|js|css|json|txt|xml|php)$/.test(f))) {
+  walk(path.join(root, "docs"));
+  files.push(path.join(root, "README.md"), path.join(root, "AGENTS.md"));
+  for (const f of files.filter((f) => /\.(html|js|css|json|txt|xml|php|md|mmd)$/.test(f))) {
     const s = fs.readFileSync(f, "utf8");
     for (const secret of secrets) assert.ok(!s.includes(secret), `${f} leaks a hidden value`);
   }

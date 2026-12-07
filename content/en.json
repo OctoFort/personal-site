@@ -152,7 +152,7 @@
           "year": "2026",
           "name": "This website",
           "summary": "A static personal site in three languages, with a small server-side check that keeps my full name off the public page.",
-          "did": "Wrote the requirements and design first, generated the code with an AI assistant, then reviewed, tested and trimmed it.",
+          "did": "Set the content and privacy rules (hidden name, three languages), had an AI assistant generate the code, then reviewed, tested and trimmed it and wrote up the engineering evidence.",
           "stack": "HTML, CSS, JavaScript, PHP, Docker",
           "links": [
             {
