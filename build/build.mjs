@@ -270,7 +270,7 @@ function layout(lang, page, body, { notFound = false } = {}) {
 <meta name="robots" content="index, follow">
 ${alternates}
 <link rel="icon" href="${a}img/favicon.svg" type="image/svg+xml">
-${inlineMedia ? "" : `<link rel="preload" href="${a}fonts/commissioner-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n`}<link rel="stylesheet" href="${a}css/site.css">
+${inlineMedia ? "" : `<link rel="preload" href="${a}fonts/commissioner-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n`}${inlineMedia ? `<link rel="stylesheet" href="${a}css/fonts-latin.css">\n` : ""}<link rel="stylesheet" href="${a}css/site.css">
 <script src="${a}js/site.js" defer></script>
 </head>
 <body data-lang="${lang}">
@@ -329,14 +329,21 @@ fs.mkdirSync(out, { recursive: true });
 fs.cpSync(path.join(root, "src"), out, { recursive: true });
 
 if (inlineMedia) {
-  // Latin fonts straight into the stylesheet; drop the files that can't be uploaded.
+  // Latin fonts go into their own stylesheet (fonts-latin.css) as data: URIs, so site.css stays
+  // small and plain. If the host refuses fonts-latin.css too, the page still works with system fonts.
   const cssFile = path.join(out, "assets/css/site.css");
   let css = fs.readFileSync(cssFile, "utf8");
-  css = css.replace(
-    /url\(\.\.\/fonts\/((?:commissioner|jetbrains-mono)-latin-\d+-normal)\.woff2\) format\("woff2"\)(?:, url\(\.\.\/fonts\/\1\.woff\) format\("woff"\))?/g,
-    (_, name) => `url(${dataUri(path.join(root, "src/assets/fonts", `${name}.woff2`))}) format("woff2")`
-  );
+  const latin = [];
+  css = css.replace(/@font-face \{[^}]*-latin-[^}]*\}\n?/g, (rule) => {
+    latin.push(
+      rule
+        .replace(/, url\(\.\.\/fonts\/[^)]+\.woff\) format\("woff"\)/, "")
+        .replace(/url\(\.\.\/fonts\/([^)]+\.woff2)\)/, (_, f) => `url(${dataUri(path.join(root, "src/assets/fonts", f))})`)
+    );
+    return "";
+  });
   fs.writeFileSync(cssFile, css);
+  fs.writeFileSync(path.join(out, "assets/css/fonts-latin.css"), latin.join(""));
   for (const f of fs.readdirSync(path.join(out, "assets/fonts"))) if (/-latin-.*\.woff2?$/.test(f)) fs.rmSync(path.join(out, "assets/fonts", f));
   for (const d of ["assets/img/ue5"]) fs.rmSync(path.join(out, d), { recursive: true, force: true });
   for (const f of fs.readdirSync(path.join(out, "assets/clips"))) if (f.endsWith(".webp")) fs.rmSync(path.join(out, "assets/clips", f));
