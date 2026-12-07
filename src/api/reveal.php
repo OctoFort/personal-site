@@ -43,7 +43,29 @@ function config(): array
         'email'      => trim($cfg['email'] ?? $env('REVEAL_EMAIL')),
         'salt'       => (string) ($cfg['salt'] ?? $env('REVEAL_SALT')),
         'data_dir'   => (string) ($cfg['data_dir'] ?? ($env('REVEAL_DATA_DIR') ?: __DIR__ . '/.data')),
+        // Docker + Caddy only: host name of the reverse proxy whose X-Forwarded-For is trusted.
+        'proxy_host' => trim((string) ($cfg['trusted_proxy_host'] ?? $env('REVEAL_TRUSTED_PROXY_HOST'))),
     ];
+}
+
+/**
+ * The visitor's IP. Behind the Caddy proxy (Docker) every request comes from Caddy's
+ * address, so all visitors would share one rate-limit bucket. X-Forwarded-For is used
+ * only when the request really comes from the configured proxy host; anyone else
+ * could forge that header.
+ */
+function clientIp(array $cfg): string
+{
+    $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    $proxy = $cfg['proxy_host'];
+    if ($proxy !== '' && $remote !== '' && in_array($remote, (array) @gethostbynamel($proxy), true)) {
+        $hops = array_map('trim', explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')));
+        $last = end($hops);
+        if (is_string($last) && filter_var($last, FILTER_VALIDATE_IP)) {
+            return $last; // the address Caddy itself saw
+        }
+    }
+    return $remote;
 }
 
 /** Path of the rate-limit file for this client (IP is hashed, never stored in clear). */
@@ -51,9 +73,15 @@ function attemptsFile(array $cfg): ?string
 {
     $dir = $cfg['data_dir'];
     if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
+        // Fail open (the name stays reachable) but tell the owner: no rate limit right now.
+        error_log('reveal.php: rate-limit folder not writable: ' . $dir);
         return null;
     }
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    if (!is_writable($dir)) {
+        error_log('reveal.php: rate-limit folder not writable: ' . $dir);
+        return null;
+    }
+    $ip = clientIp($cfg);
     return $dir . '/' . hash('sha256', $cfg['salt'] . '|' . $ip) . '.json';
 }
 

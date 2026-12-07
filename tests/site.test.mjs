@@ -111,3 +111,42 @@ test("API: wrong key is 401, then 429 after 5 failures", { skip: !hasPhp }, asyn
   assert.equal((await post({ key: "wrong@example.com" })).status, 429);
   assert.equal((await post({ key: "test@example.com" })).status, 429, "locked out even with the right key");
 });
+test("API: a forged X-Forwarded-For does not escape the limit", { skip: !hasPhp }, async () => {
+  const r = await fetch(`http://127.0.0.1:${port}/api/reveal.php`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Forwarded-For": "9.9.9.9" },
+    body: JSON.stringify({ key: "wrong@example.com" }),
+  });
+  assert.equal(r.status, 429, "no trusted proxy configured, so the header is ignored");
+});
+
+// Behind the Docker reverse proxy, each visitor gets their own bucket.
+test("API: behind the trusted proxy, visitors are limited separately", { skip: !hasPhp }, async () => {
+  const pport = 8766;
+  const proxied = spawn("php", ["-S", `127.0.0.1:${pport}`, "-t", dist], {
+    env: {
+      ...process.env,
+      REVEAL_KEY_SHA256: "973dfe463ec85785f5f95af5ba3906eedb2d931c24e69824a89ea65dba4e813b",
+      REVEAL_NAME: "Test Person",
+      REVEAL_SALT: "test",
+      REVEAL_DATA_DIR: fs.mkdtempSync(path.join(process.env.TMPDIR || "/tmp", "reveal-p-")),
+      REVEAL_TRUSTED_PROXY_HOST: "localhost", // requests come from 127.0.0.1, like Caddy in compose
+    },
+    stdio: "ignore",
+  });
+  try {
+    for (let i = 0; i < 40; i++) {
+      try { await fetch(`http://127.0.0.1:${pport}/`); break; } catch { await new Promise((r) => setTimeout(r, 100)); }
+    }
+    const as = (ip) => fetch(`http://127.0.0.1:${pport}/api/reveal.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Forwarded-For": ip },
+      body: JSON.stringify({ key: "wrong@example.com" }),
+    }).then((r) => r.status);
+    for (let i = 0; i < 5; i++) assert.equal(await as("203.0.113.1"), 401);
+    assert.equal(await as("203.0.113.1"), 429);
+    assert.equal(await as("203.0.113.2"), 401, "another visitor is not locked out");
+  } finally {
+    proxied.kill();
+  }
+});
