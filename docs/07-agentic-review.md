@@ -6,7 +6,7 @@
 |---|---|
 | AI coding assistant | **Claude**, model **Claude Opus 5.5** (`claude-opus-5-5`), in the claude.ai app in agent mode, with a private Linux workspace, shell, file tools and web search |
 | Vibe coding platform | Claude (claude.ai). Bolt.new was **not** used for this site (it was used for Practice #06). No paid subscription was bought for this work. |
-| Full conversation | https://claude.ai/share/379f6ff6-732f-4325-87af-3684b16719fb |
+| Full conversation | Kept private by the owner. The key exchanges are quoted in `03_AI_Evidence.pdf`; the full chat can be shown on request at the defence. |
 | Repository | https://github.com/OctoFort/personal-site. The owner pushed every commit himself over SSH. |
 
 The context given to the agent:
